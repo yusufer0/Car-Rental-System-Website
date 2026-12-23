@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rent Your Car</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>LUXURY RENTAL</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#cars">Our Cars</a>
+    </nav>
+</header>
+
+<section class="rent-section">
+
+    {% if success %}
+
+        <h1>RENTAL CONFIRMED!</h1>
+
+        <p>Thank you, {{ customer.name }}!</p>
+
+        <h2>{{ car.brand }} {{ car.model }}</h2>
+
+        <p>Rental Days: {{ days }}</p>
+
+        <h2>Total Price: {{ total_price }} TL</h2>
+
+        <p>Your car has been successfully rented.</p>
+
+        <a href="/" class="button">BACK TO HOME</a>
+
+    {% elif confirmation %}
+
+        <h1>CONFIRM YOUR RENTAL</h1>
+
+        <h2>{{ car.brand }} {{ car.model }}</h2>
+
+        <p>Customer: {{ name }}</p>
+
+        <p>Phone: {{ phone }}</p>
+
+        <p>Daily Price: {{ car.daily_price }} TL</p>
+
+        <p>Rental Days: {{ days }}</p>
+
+        <h2 class="total-price">
+            TOTAL: {{ total_price }} TL
+        </h2>
+
+        <p>Do you want to confirm this rental?</p>
+
+
+        <form method="POST"
+              action="{{ url_for('confirm_rental', car_id=car_id) }}">
+
+            <input type="hidden" name="name" value="{{ name }}">
+            <input type="hidden" name="phone" value="{{ phone }}">
+            <input type="hidden" name="days" value="{{ days }}">
+
+            <button type="submit" class="rent-button">
+                YES, CONFIRM RENTAL
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">NO, GO BACK</a>
+
+    {% else %}
+
+        <h1>RENT YOUR CAR</h1>
+
+        <h2>{{ car.brand }} {{ car.model }}</h2>
+
+        <p>Daily Price: {{ car.daily_price }} TL</p>
+
+        {% if error %}
+            <p class="form-error">{{ error }}</p>
+        {% endif %}
+
+        {% if car.availability %}
+
+            <form method="POST">
+
+                <label>Your Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label>Rental Days</label>
+                <input type="number" name="days"
+                       min="1" placeholder="Number of days" required>
+
+                <button type="submit" class="rent-button">
+                    CALCULATE PRICE
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p class="unavailable">This car is already rented.</p>
+
+        {% endif %}
+
+        <a href="/" class="back-link">Back to Home</a>
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

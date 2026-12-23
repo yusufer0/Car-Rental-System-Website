@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Car Rental</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>LUXURY RENTAL</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#cars">Our Cars</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <h1>DRIVE YOUR DREAM...</h1>
+
+        <p>Experience luxury. Enjoy every journey.</p>
+
+        <a href="#cars" class="button">EXPLORE CARS</a>
+
+    </section>
+
+    <section id="cars" class="cars">
+
+    <h2>OUR COLLECTION</h2>
+
+    <p>Discover our premium vehicles.</p>
+
+    <div class="car-grid">
+
+        {% for car in cars %}
+
+        <div class="car-card">
+
+            <img src="{{ car.image }}" alt="{{ car.brand }}">
+
+            <div class="car-info">
+
+    <h3>{{ car.brand }} {{ car.model }}</h3>
+
+    <p>{{ car.daily_price }} TL / Day</p>
+
+    {% if car.availability %}
+
+    <span class="available">Available</span>
+
+    <a href="{{ url_for('rent_car', car_id=loop.index0) }}"
+       class="rent-button">
+        RENT NOW
+    </a>
+                {% else %}
+
+    <span class="unavailable">Rented</span>
+
+{% endif %}
+
+</div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+    <footer id="contact">
+        <p>Luxury Rental - Premium Car Experience</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* NAVIGATION BAR */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    background-color: #080808;
+    border-bottom: 1px solid #252525;
+}
+
+header h2 {
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.85)
+    ),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
+    center/cover no-repeat;
+}
+
+.hero h1 {
+    font-size: 65px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #cccccc;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+
+/* BUTTON */
+
+.button {
+    display: inline-block;
+    background-color: white;
+    color: black;
+    padding: 16px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background-color: #aaaaaa;
+    transform: translateY(-3px);
+}
+
+
+/* CARS SECTION */
+
+.cars {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.cars h2 {
+    font-size: 35px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.cars p {
+    color: #999999;
+    font-size: 16px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #252525;
+    color: #888888;
+}
+
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+}
+/* CAR GRID */
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+
+/* CAR CARD */
+
+.car-card {
+    background-color: #151515;
+    border: 1px solid #292929;
+    text-align: left;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+    border-color: #777777;
+}
+
+
+/* CAR IMAGE */
+
+.car-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+
+/* CAR INFORMATION */
+
+.car-info {
+    padding: 25px;
+}
+
+.car-info h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.car-info p {
+    color: #cccccc;
+    margin-bottom: 15px;
+}
+
+
+/* AVAILABILITY */
+
+.available {
+    color: #65c98a;
+    font-size: 13px;
+}
+
+.unavailable {
+    color: #e66b6b;
+    font-size: 13px;
+}
+
+/* RENTAL PAGE */
+
+.rent-section {
+    max-width: 550px;
+    margin: 80px auto;
+    padding: 45px;
+    background-color: #151515;
+    border: 1px solid #333333;
+}
+
+.rent-section h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.rent-section h2 {
+    margin: 20px 0;
+}
+
+.rent-section p {
+    color: #bbbbbb;
+    margin: 15px 0;
+}
+
+.rent-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.rent-section label {
+    color: #cccccc;
+}
+
+.rent-section input {
+    padding: 15px;
+    background-color: #252525;
+    border: 1px solid #444444;
+    color: white;
+    outline: none;
+}
+
+.rent-section input:focus {
+    border-color: white;
+}
+
+.rent-button {
+    display: inline-block;
+    background-color: white;
+    color: black;
+    padding: 14px 20px;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.rent-button:hover {
+    background-color: #aaaaaa;
+}
+
+.form-error {
+    color: #ff7777 !important;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: white;
+}
+
+.total-price {
+    font-size: 30px;
+    color: #ffffff;
+    border-top: 1px solid #444444;
+    border-bottom: 1px solid #444444;
+    padding: 20px 0;
+    margin: 25px 0;
+}
