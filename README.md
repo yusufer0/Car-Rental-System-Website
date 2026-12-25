@@ -14,7 +14,7 @@ The main purpose of this project is to apply Object-Oriented Programming (OOP) c
 
 * Yusuf Eroğlu
 * Emir Server Ağar: https://github.com/EmirServer0
-* Adeep Soliman: https://github.com/Bombdeeb
+* Adeeb Soliman: https://github.com/Bombdeeb
 
 # Technologies Used
 
